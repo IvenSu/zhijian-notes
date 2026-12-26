@@ -1,0 +1,32 @@
+{
+  "toolchain": {
+    "file": "llvm-mingw-20250114-ucrt-x86_64.zip",
+    "url": "https://github.com/mstorsjo/llvm-mingw/releases/download/20250114/llvm-mingw-20250114-ucrt-x86_64.zip",
+    "sha256": "9395d95c089611e6cd728c9a07219ffc5ac706e0c719833a2f7e64a706a81541"
+  },
+  "editor": {
+    "file": "vditor-4.0.1.tgz",
+    "url": "https://registry.npmjs.org/vditor/-/vditor-4.0.1.tgz",
+    "sha256": "b72767473a6220c0363abda5845a21762574190a247d07f27281caa07f66745b"
+  },
+  "parser": {
+    "file": "markdown-it-14.1.0.tgz",
+    "url": "https://registry.npmjs.org/markdown-it/-/markdown-it-14.1.0.tgz",
+    "sha256": "7c4fab4d4d39fe98206a7fbbed4b1e3578f2b70b6b69d309413e33eec140e19f"
+  },
+  "sdk": {
+    "file": "microsoft.web.webview2.1.0.2903.40.nupkg",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.2903.40/microsoft.web.webview2.1.0.2903.40.nupkg",
+    "sha256": "ef128016dd1e51c59178c827ed5b8aa3322c57afa8675d930f8109505542ad74"
+  },
+  "json": {
+    "file": "nlohmann-json-3.11.3.hpp",
+    "url": "https://raw.githubusercontent.com/nlohmann/json/v3.11.3/single_include/nlohmann/json.hpp",
+    "sha256": "9bea4c8066ef4a1c206b2be5a36302f8926f7fdc6087af5d20b417d0cf103ea6"
+  },
+  "miniz": {
+    "file": "miniz-3.0.2.zip",
+    "url": "https://github.com/richgel999/miniz/releases/download/3.0.2/miniz-3.0.2.zip",
+    "sha256": "ada38db0b703a56d3dd6d57bf84a9c5d664921d870d8fea4db153979fb5332c5"
+  }
+}

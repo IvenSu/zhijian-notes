@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src blob:; object-src 'none'; frame-src https://preview.invalid/frame.html; form-action 'none'; base-uri 'none'">
+  <title>知简笔记</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/ui.css">
+  <script defer src="/outline.js"></script>
+  <script defer src="/folders.js"></script>
+  <script defer src="/settings.js"></script>
+  <script defer src="/sidebar.js"></script>
+  <script defer src="/trash.js"></script>
+  <script defer src="/tables.js"></script>
+  <script defer src="/list-editing.js"></script>
+  <script defer src="/text-format.js"></script>
+  <script defer src="/writing.js"></script>
+  <script defer src="/html-preview.js"></script>
+  <script defer src="/diagrams.js"></script>
+  <script defer src="/code-math.js"></script>
+  <script defer src="/export.js"></script>
+  <script defer src="/viewer.js"></script>
+  <script defer src="/positions.js"></script>
+  <script defer src="/find.js"></script>
+  <script defer src="/notes.js"></script>
+</head>
+<body id="viewer">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 32 32"><path d="M9 7.5h10l4 4v13H9z M18.8 8v4h4 M12.5 16.2h7 M12.5 20h4.8"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5.5 3.5h8.7l4.3 4.4v12.6h-13z M14 3.8v4.7h4.2 M8.6 12h6.8 M8.6 15.7h4.8"/></symbol>
+    <symbol id="i-import" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4.5 15v4.5h15V15"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5V5h6l2.2 2.5h8.8v11.8h-17z M4 10h16"/></symbol>
+    <symbol id="i-side" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9.2 5v14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m5 15.5 9.8-9.8 3.5 3.5-9.8 9.8-4.7 1.3z M13.5 7l3.5 3.5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7.5 7-5 5 5 5m9-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M4 4h13l3 3v13H4z M8 4v6h8V4 M8 20v-6h8v6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M3 6h18M9 6V4h6v2M6 6l1 14h10l1-14M10 10v6m4-6v6"/></symbol>
+    <symbol id="i-wrap" viewBox="0 0 24 24"><path d="M3 5h18M3 11h13a4 4 0 0 1 0 8h-4m3-3-3 3 3 3M3 17h4"/></symbol>
+    <symbol id="i-convert" viewBox="0 0 24 24"><path d="M3 7h16m-4-4 4 4-4 4M21 17H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-above" viewBox="0 0 24 24"><path d="M4 14h16v6H4zM12 3v7m-3-3.5h6"/></symbol>
+    <symbol id="i-below" viewBox="0 0 24 24"><path d="M4 4h16v6H4zM12 14v7m-3-3.5h6"/></symbol>
+    <symbol id="i-contents" viewBox="0 0 24 24"><path d="M5 6h14M5 12h14M5 18h9"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m9.5 4.2 1-2.2h3l1 2.2 2.2 1 2.3-.8 2.1 2.1-.8 2.3 1 2.2 2.2 1v3l-2.2 1-1 2.2.8 2.3-2.1 2.1-2.3-.8-2.2 1-1 2.2h-3l-1-2.2-2.2-1-2.3.8-2.1-2.1.8-2.3-1-2.2-2.2-1v-3l2.2-1 1-2.2-.8-2.3 2.1-2.1 2.3.8z" transform="translate(2.4 1.2) scale(.8)"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="f-paragraph" viewBox="0 0 24 24"><path d="M12 5H8a4 4 0 1 0 0 8h4m0-8v14m5-14v14m-5-14h7"/></symbol>
+    <symbol id="f-headings" viewBox="0 0 24 24"><path d="M5 4.5v15m14-15v15M5 12h14"/></symbol>
+    <symbol id="f-bold" viewBox="0 0 24 24"><path d="M6 4.5h7a3.75 3.75 0 0 1 0 7.5H6zm0 7.5h8a3.75 3.75 0 0 1 0 7.5H6z"/></symbol>
+    <symbol id="f-italic" viewBox="0 0 24 24"><path d="M10 4.5h8m-12 15h8m.5-15-5 15"/></symbol>
+    <symbol id="f-font-size" viewBox="0 0 24 24"><path d="m3 17 4.5-11L12 17M4.5 13.5h6m4-3.5L17 7l2.5 3m-5 4L17 17l2.5-3"/></symbol>
+    <symbol id="f-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.5M4 12h.5M4 18h.5" stroke-width="3"/></symbol>
+    <symbol id="f-ordered-list" viewBox="0 0 24 24"><path d="M10 7h10M10 17h10"/><path d="m3.5 5.8 1.8-1v5m-1.6 0h3M3.3 15c.6-2.3 4.3-1.8 3.1.6L3.3 19h3.5" stroke-width="1.5"/></symbol>
+    <symbol id="f-check" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="f-quote" viewBox="0 0 24 24"><path d="M9.5 6.5C6 8 4 11 4 14v3.5h6v-6H6m13.5-5C16 8 14 11 14 14v3.5h6v-6h-4"/></symbol>
+    <symbol id="f-divider" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+    <symbol id="f-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-5 7-2 2a4 4 0 0 1-6-5l3-3a4 4 0 0 1 5.5 0m3-2 2-2a4 4 0 0 1 6 5l-3 3a4 4 0 0 1-5.5 0" transform="translate(1 0) scale(.94)"/></symbol>
+    <symbol id="f-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="1"/><path d="M4 10h16m-9-5v14"/></symbol>
+    <symbol id="f-code" viewBox="0 0 24 24"><path d="m7 7-4 5 4 5m10-10 4 5-4 5M14 5l-4 14"/></symbol>
+    <symbol id="f-formula" viewBox="0 0 24 24"><path d="M18.5 5H6l7 7-7 7h12.5M18.5 5v2m0 10v2"/></symbol>
+    <symbol id="f-undo" viewBox="0 0 24 24"><path d="M8.5 5 3.5 10l5 5M4 10h10a5.5 5.5 0 0 1 0 11" transform="translate(0 -1)"/></symbol>
+    <symbol id="f-redo" viewBox="0 0 24 24"><path d="m15.5 5 5 5-5 5M20 10H10a5.5 5.5 0 0 0 0 11" transform="translate(0 -1)"/></symbol>
+  </svg>
+  <div class="workspace" id="workspace">
+    <aside id="notes-sidebar" class="sidebar" aria-label="笔记库">
+      <header class="brand"><span class="brand-mark" aria-hidden="true"><svg class="icon" viewBox="0 0 32 32"><use href="#i-brand"/></svg></span><span>知简笔记</span></header>
+      <div id="notes-pane" class="sidebar-pane">
+      <div class="sidebar-tools">
+        <div class="create-wrap">
+          <div class="create-group">
+            <button id="new-note" title="新建 Markdown 笔记 (Ctrl+N)"><svg class="icon"><use href="#i-plus"/></svg>新建笔记</button>
+            <button id="new-menu-button" aria-label="更多新建选项" title="更多新建选项" aria-haspopup="menu" aria-expanded="false"><svg class="icon"><use href="#i-chevron"/></svg></button>
+          </div>
+          <div id="new-menu" class="menu" role="menu" hidden>
+            <button role="menuitem" id="new-md"><svg class="icon"><use href="#i-note"/></svg>Markdown 笔记</button>
+            <button role="menuitem" id="new-folder"><svg class="icon"><use href="#i-folder"/></svg>新建文件夹</button>
+          </div>
+        </div>
+        <label class="searchbox"><svg class="icon"><use href="#i-search"/></svg>
+          <input id="search" aria-label="搜索笔记标题" autocomplete="off" placeholder="搜索笔记标题"><kbd>Ctrl P</kbd>
+        </label>
+      </div>
+      <div class="list-heading" id="library-root-drop">
+        <div class="library-root-controls">
+          <button id="library-root" type="button" title="选中笔记库根目录，或拖动笔记和文件夹至此">我的笔记</button>
+          <button id="library-root-actions" type="button" class="icon-btn" title="笔记列表操作" aria-label="笔记列表操作" aria-haspopup="menu" aria-controls="library-menu" aria-expanded="false"><span aria-hidden="true">⋯</span></button>
+        </div>
+        <span id="note-count" role="status">0</span>
+      </div>
+      <nav class="note-list" id="note-list" aria-label="笔记列表"></nav>
+      </div>
+      <footer class="library-actions">
+        <button id="import-actions" aria-haspopup="menu" aria-controls="import-options" aria-expanded="false"><svg class="icon"><use href="#i-import"/></svg>导入</button>
+        <button id="trash-open" type="button" aria-haspopup="dialog" aria-controls="trash-dialog"><svg class="icon" aria-hidden="true"><use href="#i-delete"/></svg>回收站</button>
+        <button id="settings-open" type="button" aria-haspopup="dialog" aria-controls="settings-dialog"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg>设置</button>
+      </footer>
+      <div id="sidebar-divider" role="separator" aria-orientation="vertical" aria-label="调整笔记导航宽度" aria-controls="notes-sidebar" aria-valuemin="176" tabindex="0"></div>
+    </aside>
+    <main class="main">
+      <header class="topbar">
+        <div class="location"><button id="toggle-side" class="icon-btn" aria-label="收起侧栏" title="收起侧栏" aria-expanded="true"><svg class="icon"><use href="#i-side"/></svg></button>
+          <button id="open-file" class="icon-btn" title="打开 Markdown 文件 (Ctrl+O)" aria-label="打开 Markdown 文件"><svg class="icon"><use href="#i-folder"/></svg></button>
+          <span class="location-rule" aria-hidden="true"></span>
+          <nav class="breadcrumbs" aria-label="文档位置"><ol id="document-path"></ol></nav>
+        </div>
+        <div class="top-actions">
+          <button id="find-open" class="icon-btn" aria-controls="find-bar" aria-expanded="false" aria-keyshortcuts="Control+F" aria-label="查找正文" title="查找正文 (Ctrl+F) · 替换 (Ctrl+H)"><svg class="icon"><use href="#i-search"/></svg></button>
+          <div class="mode-switch" id="mode-switch" role="group" aria-label="Markdown 编辑模式">
+            <button id="write-mode" aria-pressed="true"><svg class="icon"><use href="#i-edit"/></svg>写作</button>
+            <button id="source-mode" aria-pressed="false" title="切换 Markdown 源码 (Ctrl+/)"><svg class="icon"><use href="#i-code"/></svg>源码</button>
+          </div>
+          <button class="save-btn" id="save" title="保存笔记 (Ctrl+S)"><svg class="icon"><use href="#i-save"/></svg>保存</button>
+          <button class="save-btn" id="file-save-as" title="另存为 (Ctrl+Shift+S)" hidden>另存为</button>
+        </div>
+      </header>
+      <div id="format-bar" role="toolbar" aria-label="Markdown 格式工具栏" hidden></div>
+      <div id="find-bar" role="search" aria-label="查找和替换当前文档" hidden>
+        <div class="find-row">
+          <button id="replace-toggle" aria-expanded="false" aria-controls="replace-row" aria-keyshortcuts="Control+H" title="展开或收起替换 (Ctrl+H)"><svg class="icon"><use href="#i-chevron"/></svg>替换</button>
+          <label class="find-box">
+            <input id="find-input" aria-label="查找正文" placeholder="查找正文" autocomplete="off" spellcheck="false">
+            <span id="find-count" role="status" aria-live="polite"></span>
+          </label>
+          <button class="icon-btn" id="find-case" aria-pressed="false" title="区分大小写" aria-label="区分大小写">Aa</button>
+          <button class="icon-btn" id="find-regex" aria-pressed="false" title="使用正则表达式" aria-label="使用正则表达式">.*</button>
+          <button class="icon-btn" id="find-prev" title="上一处 (Shift+Enter)" aria-label="上一处" disabled><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <button class="icon-btn" id="find-next" title="下一处 (Enter)" aria-label="下一处" disabled><svg class="icon"><use href="#i-chevron"/></svg></button>
+          <button class="icon-btn" id="find-close" title="关闭查找 (Esc)" aria-label="关闭查找"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="find-row" id="replace-row" hidden>
+          <label class="find-box"><input id="replace-input" aria-label="替换为" placeholder="替换为，留空则删除匹配文本" autocomplete="off" spellcheck="false"></label>
+          <button class="save-btn" id="replace-one" title="替换当前匹配 (Enter)" disabled>替换</button>
+          <button class="save-btn" id="replace-all" title="替换当前文档的所有匹配" disabled>全部替换</button>
+        </div>
+        <div id="find-error" role="alert" hidden></div>
+      </div>
+      <span id="find-point" aria-hidden="true" hidden></span>
+      <section class="page" id="document-panel" aria-labelledby="document-crumb">
+        <button id="contents-toggle" type="button" aria-controls="outline-pane" aria-expanded="false" title="展开目录"><svg class="icon"><use href="#i-contents"/></svg><span>目录</span></button>
+        <aside id="outline-pane" aria-label="目录" hidden>
+          <header><h2>目录</h2><button id="contents-close" class="icon-btn" aria-label="收起目录" title="收起目录"><svg class="icon"><use href="#i-close"/></svg></button></header>
+          <nav id="outline-nav" aria-label="当前笔记的章节"></nav>
+        </aside>
+        <div class="paper">
+          <div id="opening-preview" class="vditor-reset" aria-label="正在载入文档" hidden></div>
+          <div id="rich" aria-label="Markdown 即时排版编辑器" hidden></div>
+          <div id="find-source" class="code" aria-hidden="true" hidden></div>
+          <textarea id="source" class="code" aria-label="Markdown 源码" spellcheck="false" placeholder="从这里开始写…" hidden></textarea>
+          <div id="loading" role="status">正在打开编辑器…</div>
+        </div>
+      </section>
+      <footer class="statusbar">
+        <span class="save-state" id="save-state" role="status"><i aria-hidden="true"></i><span id="state-text">准备中</span></span>
+        <span class="file-stats"><span id="characters">0 字符</span><span class="stat-divider"></span><span id="encoding">UTF-8</span></span>
+      </footer>
+    </main>
+    <div id="notification" class="notification" role="status" hidden><span id="notice-text"></span><button id="dismiss" class="icon-btn" aria-label="关闭提示"><svg class="icon"><use href="#i-close"/></svg></button></div>
+    <div id="table-layer" aria-label="表格宽度和滚动控件" hidden></div>
+    <div id="code-layer" aria-label="代码块工具" hidden></div>
+    <div id="code-languages" class="popup-menu" hidden><label class="language-search"><svg class="icon"><use href="#i-search"/></svg><input id="code-search" aria-label="搜索代码语言" placeholder="搜索语言" autocomplete="off"></label><div id="language-options" role="menu" aria-label="代码语言"></div></div>
+    <button id="block-tag" title="区块操作" aria-haspopup="menu" aria-expanded="false" aria-controls="block-menu" hidden></button>
+    <div id="block-menu" class="popup-menu block-actions" role="menu" aria-label="区块操作" hidden>
+      <button role="menuitem" data-action="copy"><svg class="icon"><use href="#i-copy"/></svg>复制</button>
+      <button role="menuitem" data-action="convert" aria-haspopup="menu" aria-expanded="false" aria-controls="block-formats"><svg class="icon"><use href="#i-convert"/></svg>转换为<svg class="icon submenu-arrow"><use href="#i-chevron"/></svg></button>
+      <button role="menuitem" data-action="above"><svg class="icon"><use href="#i-above"/></svg>在上方插入段落<kbd>Ctrl+Shift+Enter</kbd></button>
+      <button role="menuitem" data-action="below"><svg class="icon"><use href="#i-below"/></svg>在下方插入段落<kbd>Ctrl+Enter</kbd></button>
+      <button role="menuitem" data-action="delete"><svg class="icon"><use href="#i-delete"/></svg>删除<kbd>Del</kbd></button>
+    </div>
+    <div id="block-formats" class="popup-menu" role="menu" aria-label="转换为" hidden></div>
+    <div id="font-sizes" class="popup-menu" role="menu" aria-label="文本字号" hidden></div>
+    <div id="library-menu" class="popup-menu" role="menu" aria-label="文件夹与笔记操作" hidden></div>
+    <div id="note-name-tooltip" role="tooltip" hidden></div>
+    <div id="import-options" class="popup-menu" role="menu" aria-labelledby="import-actions" hidden>
+      <button id="import" role="menuitem">导入 Markdown 文件…</button>
+      <button id="import-folder" role="menuitem">导入文件夹…</button>
+    </div>
+    <dialog id="settings-dialog" aria-labelledby="settings-title">
+      <header class="settings-heading">
+        <h2 id="settings-title">设置</h2>
+        <button id="settings-close" class="icon-btn" type="button" aria-label="关闭设置" title="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <section class="settings-section" aria-labelledby="windows-settings-title">
+        <h3 id="windows-settings-title">Windows</h3>
+        <label class="settings-row">
+          <span>开机自启<small>登录 Windows 后在托盘运行。</small></span>
+          <input id="settings-startup" type="checkbox" disabled>
+        </label>
+        <div class="settings-row">
+          <div>Markdown 默认应用<small id="settings-default-status">在 Windows 中选择 .md 文件的打开方式。</small></div>
+          <button id="settings-defaults" type="button">设置默认应用…</button>
+        </div>
+      </section>
+      <section class="settings-section" aria-labelledby="library-settings-title">
+        <h3 id="library-settings-title">笔记库</h3>
+        <p id="library-path"></p>
+        <div class="settings-buttons">
+          <button id="choose-library" type="button">更改路径…</button>
+          <button id="folder" type="button">在资源管理器中打开</button>
+        </div>
+      </section>
+      <details class="settings-section settings-about">
+        <summary>关于知简笔记</summary>
+        <dl class="about-meta">
+          <div><dt>版本</dt><dd>@APP_VERSION@</dd></div>
+          <div><dt>作者</dt><dd>@APP_AUTHOR@</dd></div>
+          <div><dt>许可</dt><dd>GPL-3.0-only</dd></div>
+        </dl>
+        <p>Copyright © 2026 IvenSu。可按 GNU 通用公共许可证第 3 版修改和再分发本软件。在法律允许范围内不提供担保。许可全文和第三方声明见发布包中的 LICENSE 和 THIRD_PARTY_NOTICES.md。</p>
+        <h3>软件简介</h3>
+        <p>知简笔记是一款面向 Windows 的本地 Markdown 编辑与笔记管理工具。笔记以 Markdown 文件保存，可按文件夹归档，也可直接打开并编辑笔记库之外的文档。</p>
+        <h3>核心功能</h3>
+        <ul>
+          <li>即时排版和源码编辑，支持表格、任务列表、目录、流程图、公式与代码高亮。</li>
+          <li>独立多窗口编辑、笔记搜索、批量管理、回收站，以及另存 Markdown 和导出 PDF。</li>
+          <li>通过标准输入输出（stdio）的 MCP 连接外部 AI 工具，读取和管理本地笔记。</li>
+        </ul>
+        <h3>引用依赖</h3>
+        <p>桌面程序基于 C++ 和 Win32，使用 Microsoft Edge WebView2 显示编辑界面和导出 PDF。主要组件包括 Vditor、Lute、markdown-it、Mermaid、KaTeX、highlight.js、nlohmann/json 和 miniz。</p>
+      </details>
+      <p id="settings-error" role="alert" hidden></p>
+    </dialog>
+    <dialog id="trash-dialog" aria-labelledby="trash-title">
+      <header class="trash-header">
+        <h2 id="trash-title">回收站</h2>
+        <button id="trash-close" class="icon-btn" type="button" aria-label="关闭回收站" title="关闭"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </header>
+      <div class="trash-content">
+        <section class="trash-list-pane" aria-label="已删除笔记">
+          <div class="trash-list-header">
+            <label><input type="checkbox" id="trash-select-all" disabled>全选</label>
+            <span id="trash-selection"></span>
+          </div>
+          <div id="trash-list" class="trash-list"></div>
+        </section>
+        <section class="trash-preview" aria-label="笔记正文预览">
+          <div id="trash-details" hidden>
+            <h3 id="trash-note-title"></h3>
+            <p id="trash-location"></p>
+          </div>
+          <pre id="trash-note-body" tabindex="0" hidden></pre>
+        </section>
+      </div>
+      <footer class="trash-footer">
+        <p id="trash-status" role="status"></p>
+        <div class="trash-actions">
+          <button type="button" id="trash-restore" disabled>恢复所选</button>
+          <button type="button" id="trash-purge" disabled>彻底删除…</button>
+        </div>
+      </footer>
+    </dialog>
+    <dialog id="trash-confirm-dialog" aria-labelledby="trash-confirm-title" aria-describedby="trash-confirm-info">
+      <form method="dialog">
+        <h2 id="trash-confirm-title">彻底删除笔记</h2>
+        <p id="trash-confirm-info"></p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus>取消</button>
+          <button type="submit" class="danger-button" id="trash-confirm" value="purge">彻底删除</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="link-dialog" aria-labelledby="link-title">
+      <form id="link-form"><h2 id="link-title">插入链接</h2>
+        <label>显示文字<input id="link-text" autocomplete="off"></label>
+        <label>链接地址<input id="link-url" required placeholder="https://" autocomplete="off"></label>
+        <div class="dialog-actions"><button type="button" id="link-cancel">取消</button><button type="submit">确定</button></div>
+      </form>
+    </dialog>
+    <dialog id="formula-dialog" aria-labelledby="formula-title">
+      <form id="formula-form"><h2 id="formula-title">公式块</h2>
+        <label>LaTeX 公式<textarea id="formula-input" rows="3" required spellcheck="false" placeholder="\frac{a}{b}"></textarea></label>
+        <div id="formula-preview" aria-label="公式预览"></div>
+        <div class="dialog-actions"><button type="button" id="formula-cancel">取消</button><button id="formula-apply" type="submit">插入</button></div>
+      </form>
+    </dialog>
+    <dialog id="folder-dialog" aria-labelledby="folder-title" aria-describedby="folder-info">
+      <form id="folder-form">
+        <h2 id="folder-title"></h2>
+        <label id="folder-name-label">名称<input id="folder-name" maxlength="80" autocomplete="off"></label>
+        <label id="folder-parent-label">所在文件夹<select id="folder-parent"></select></label>
+        <p id="folder-info" hidden></p>
+        <p id="folder-error" role="alert" hidden></p>
+        <div class="dialog-actions"><button type="button" id="folder-cancel">取消</button><button type="submit" id="folder-confirm">确定</button></div>
+      </form>
+    </dialog>
+    <dialog id="unsaved-file" aria-labelledby="unsaved-title" aria-describedby="unsaved-path">
+      <form method="dialog">
+        <h2 id="unsaved-title">保存对此文件的更改？</h2>
+        <p id="unsaved-path"></p>
+        <div class="dialog-actions">
+          <button value="cancel" autofocus>取消</button>
+          <button value="discard">不保存</button>
+          <button type="submit" value="save">保存</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+  <article id="print-note" aria-hidden="true"></article>
+</body>
+</html>

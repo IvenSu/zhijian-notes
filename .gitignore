@@ -1,0 +1,27 @@
+# 本地笔记、运行配置、回收站和 WebView2 缓存
+/notes/
+/data/
+/attachments/
+/scripts/build-cache/
+/scripts/dependencies/
+/publish/
+*.exe
+*.dll
+*.obj
+*.o
+*.pdb
+*.zip
+*.bin
+*.log
+__pycache__/
+.venv/
+.env*
+*.key
+*.pfx
+*.pem
+.vs/
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
+*.user

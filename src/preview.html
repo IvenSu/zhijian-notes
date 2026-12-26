@@ -1,0 +1,28 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+"use strict";
+// This page has an opaque origin. Receive one HTML block and return only its
+// height through a private channel. Never forward messages to the WebView host.
+function start(event) {
+  if (event.source !== parent || event.origin !== "https://jianjian.invalid" ||
+      typeof event.data !== "string" || !event.ports[0]) return;
+  removeEventListener("message",start);
+  const port = event.ports[0];
+  const source = event.data.replace(/^\s*<!doctype\s+html[^>]*>/i,"");
+  const defaults = "<!doctype html><meta charset=utf-8><style>body{margin:0;font:15px/1.6 'Segoe UI','Microsoft YaHei UI',sans-serif;color:#273448;overflow-wrap:anywhere}img{max-width:100%}table{border-collapse:collapse}td,th{border:1px solid #dce3ee;padding:5px 10px}</style>";
+  document.open();
+  const page = /^\s*<(?:html|head|body)\b/i.test(source);
+  document.write(defaults + (page ? "" : "<body>") + source);
+  document.close();
+  let last = 0;
+  function resize() {
+    if (!document.body) return;
+    const height = Math.ceil(Math.max(document.body.getBoundingClientRect().bottom,document.body.scrollHeight));
+    if (height !== last) port.postMessage(last = height);
+  }
+  if (document.body) new ResizeObserver(resize).observe(document.body);
+  resize();
+}
+addEventListener("message",start);
+</script>
