@@ -31,7 +31,8 @@ prepare_assets.py preview.html settings.js sidebar.js tables.js text-format.js t
 ui.css viewer.js window.cpp window.hpp windows-settings.cpp windows-settings.hpp
 writing-worker.js writing.js
 """.split()
-REPO = SHARED + [f"src/{name}" for name in SOURCES] + """
+SCREENSHOTS = ["docs/screenshots/" + name for name in ("library.png", "diagrams.png", "search.png")]
+REPO = SHARED + SCREENSHOTS + [f"src/{name}" for name in SOURCES] + """
 .gitignore .gitattributes README.md CONTRIBUTING.md build.ps1 dependencies.json
 scripts/release.py docs/BUILD.md docs/USER_GUIDE.md docs/PUBLISH.md
 .github/workflows/build.yml .github/ISSUE_TEMPLATE/bug_report.md
@@ -48,8 +49,10 @@ def stage(repo, paths):
         source = ROOT / name
         if source.resolve() != source or not source.is_file():
             raise ValueError(name)
-        text = source.read_text("utf-8-sig")
-        if re.search(r"(?i)[a-z]:[\\/](?:users|iven)[\\/]|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----|github_pat_\w{25,}|gh[pousr]_\w{32,}", text):
+        content = source.read_bytes()
+        if name in SCREENSHOTS and not content.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError(f"无效的截图文件 {name}")
+        if re.search(rb"(?i)[a-z]:[\\/](?:users|iven)[\\/]|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----|github_pat_\w{25,}|gh[pousr]_\w{32,}", content):
             raise ValueError(f"请检查潜在隐私信息 {name}")
         target = repo / name
         target.parent.mkdir(parents=True, exist_ok=True)

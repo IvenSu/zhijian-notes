@@ -4,13 +4,31 @@
 
 知简笔记是一款面向 Windows 的本地 Markdown 编辑与笔记管理工具。文档以普通 Markdown 文件保存。你可以用多级文件夹组织笔记，也可以直接打开任意位置的 Markdown 文件并保存回原处。
 
+[下载 Windows 便携版](https://github.com/IvenSu/zhijian-notes/releases/latest) · [查看界面示例](#界面示例) · [使用指南](docs/USER_GUIDE.md)
+
+![知简笔记的写作界面，左侧按文件夹整理旅行手记，右侧用表格安排拍摄路线，用任务列表勾选出发前的准备事项](docs/screenshots/library.png)
+
 ## 快速开始
 
 1. 在仓库右侧 **Releases** 中选择 `v1.1.3`，下载 `ZhijianNotes-1.1.3-windows-x64.zip` 和 `SHA256SUMS.txt`。
 2. 在 PowerShell 中执行 `Get-FileHash .\ZhijianNotes-1.1.3-windows-x64.zip -Algorithm SHA256`，与清单中同名文件的摘要比对。
 3. 将压缩包完整解压到可写目录，运行 `知简笔记.exe`。首次打开请在「设置」中确认笔记库路径。无需 .NET，编辑界面依赖系统中的 [WebView2 Runtime](https://developer.microsoft.com/zh-cn/microsoft-edge/webview2/)。
 
-[使用指南](docs/USER_GUIDE.md) · [版本记录](CHANGELOG.md) · [MCP 接入](mcp-setup.md) · [构建指南](docs/BUILD.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
+[版本记录](CHANGELOG.md) · [MCP 接入](mcp-setup.md) · [构建指南](docs/BUILD.md) · [贡献指南](CONTRIBUTING.md) · [安全反馈](SECURITY.md)
+
+## 界面示例
+
+### 在独立窗口查看流程图和代码
+
+按 `Ctrl+O` 打开 Markdown 文件，写作模式会将 Mermaid 代码渲染为流程图。点击「编辑图」可以修改图表，按 `Ctrl+S` 保存回原文件。
+
+![独立文档窗口中的照片归档流程，上方是带分支的 Mermaid 流程图，下方是带语法高亮的 Python 代码](docs/screenshots/diagrams.png)
+
+### 用目录定位章节，查找并替换正文
+
+展开左侧目录可以跳到指定章节。按 `Ctrl+H` 后，正文会高亮所有匹配项。图中找到了 4 处“旧港”，可以逐处核对，也可以一次替换为“老渔港”。
+
+![港口散步的章节目录与查找替换栏，正文中当前匹配项以橙色突出，其余三处以黄色标记](docs/screenshots/search.png)
 
 ## 核心功能
 
